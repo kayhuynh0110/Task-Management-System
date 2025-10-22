@@ -55,6 +55,12 @@ export class AuditLogComponent implements OnInit {
   }
 
   ngOnInit(): void {
+    // Double-check role permissions
+    if (!this.currentUser || (this.currentUser.role !== 'OWNER' && this.currentUser.role !== 'ADMIN')) {
+      this.router.navigate(['/dashboard']);
+      return;
+    }
+    
     this.loadAuditLogs();
   }
 
