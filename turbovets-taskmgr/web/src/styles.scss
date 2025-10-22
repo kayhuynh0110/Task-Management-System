@@ -1,0 +1,488 @@
+/* You can add global styles to this file, and also import other style files */
+@import '@angular/material/prebuilt-themes/azure-blue.css';
+
+/* Import TurboVets Fonts (Bebas Neue for military-style headers) */
+@import url('https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Open+Sans:wght@300;400;600;700;800&display=swap');
+
+/* TurboVets Military-Style Color Palette */
+:root {
+  --tv-military-dark: #1a1a1a;
+  --tv-military-darker: #0d0d0d;
+  --tv-military-medium: #2d2d2d;
+  --tv-gold-accent: #d4af37;
+  --tv-gold-hover: #b8941f;
+  --tv-gold-light: #f4d03f;
+  --tv-text-light: #ffffff;
+  --tv-text-muted: #cccccc;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html, body {
+  height: 100%;
+  font-family: 'Open Sans', Roboto, 'Helvetica Neue', sans-serif;
+}
+
+body {
+  margin: 0;
+  font-family: 'Open Sans', Roboto, "Helvetica Neue", sans-serif;
+  transition: background-color 0.3s ease, color 0.3s ease;
+  background-color: #fafafa;
+}
+
+/* Light Theme Body */
+.light-theme {
+  background-color: #f8f9fa;
+  color: #2c3e50;
+}
+
+/* Dark Theme Body */
+.dark-theme {
+  background-color: #121212;
+  color: #e8e8e8;
+}
+
+/* Global Material Select Dropdown Dark Mode Styling */
+.dark-theme ::ng-deep .mat-mdc-select-panel {
+  background: #252525 !important;
+  border: 1px solid #404040 !important;
+  border-radius: 8px !important;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4) !important;
+}
+
+.dark-theme ::ng-deep .mat-mdc-option {
+  color: #e8e8e8 !important;
+  background: transparent !important;
+}
+
+.dark-theme ::ng-deep .mat-mdc-option:hover {
+  background: rgba(212, 175, 55, 0.1) !important;
+  color: #ffffff !important;
+}
+
+.dark-theme ::ng-deep .mat-mdc-option.mat-mdc-option-active {
+  background: rgba(212, 175, 55, 0.2) !important;
+  color: #d4af37 !important;
+}
+
+.dark-theme ::ng-deep .mat-mdc-option.mat-mdc-option-selected {
+  background: rgba(212, 175, 55, 0.15) !important;
+  color: #d4af37 !important;
+  font-weight: 700 !important;
+}
+
+.dark-theme ::ng-deep .mat-mdc-option.mat-mdc-option-selected::after {
+  content: '✓';
+  color: #d4af37;
+  font-weight: bold;
+  margin-left: 8px;
+}
+
+/* Force dark mode dropdown styling with higher specificity */
+.dark-theme ::ng-deep .mat-mdc-select-panel .mat-mdc-option {
+  color: #e8e8e8 !important;
+  background: transparent !important;
+}
+
+.dark-theme ::ng-deep .mat-mdc-select-panel .mat-mdc-option:hover {
+  background: rgba(212, 175, 55, 0.1) !important;
+  color: #ffffff !important;
+}
+
+.dark-theme ::ng-deep .mat-mdc-select-panel .mat-mdc-option.mat-mdc-option-active {
+  background: rgba(212, 175, 55, 0.2) !important;
+  color: #d4af37 !important;
+}
+
+.dark-theme ::ng-deep .mat-mdc-select-panel .mat-mdc-option.mat-mdc-option-selected {
+  background: rgba(212, 175, 55, 0.15) !important;
+  color: #d4af37 !important;
+  font-weight: 700 !important;
+}
+
+.dark-theme ::ng-deep .mat-mdc-select-panel .mat-mdc-option.mat-mdc-option-selected::after {
+  content: '✓';
+  color: #d4af37;
+  font-weight: bold;
+  margin-left: 8px;
+}
+
+/* Additional high specificity selectors for dark mode dropdown */
+.dark-theme ::ng-deep .mat-mdc-select-panel .mat-mdc-option .mat-mdc-option-text {
+  color: #e8e8e8 !important;
+}
+
+.dark-theme ::ng-deep .mat-mdc-select-panel .mat-mdc-option:hover .mat-mdc-option-text {
+  color: #ffffff !important;
+}
+
+.dark-theme ::ng-deep .mat-mdc-select-panel .mat-mdc-option.mat-mdc-option-active .mat-mdc-option-text {
+  color: #d4af37 !important;
+}
+
+.dark-theme ::ng-deep .mat-mdc-select-panel .mat-mdc-option.mat-mdc-option-selected .mat-mdc-option-text {
+  color: #d4af37 !important;
+}
+
+/* Ultra high specificity for dark mode dropdown - force override */
+.dark-theme ::ng-deep .mat-mdc-select-panel {
+  background: #252525 !important;
+  border: 1px solid #404040 !important;
+  border-radius: 8px !important;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4) !important;
+}
+
+.dark-theme ::ng-deep .mat-mdc-select-panel .mat-mdc-option {
+  color: #e8e8e8 !important;
+  background: transparent !important;
+}
+
+.dark-theme ::ng-deep .mat-mdc-select-panel .mat-mdc-option:hover {
+  background: rgba(212, 175, 55, 0.1) !important;
+  color: #ffffff !important;
+}
+
+.dark-theme ::ng-deep .mat-mdc-select-panel .mat-mdc-option.mat-mdc-option-active {
+  background: rgba(212, 175, 55, 0.2) !important;
+  color: #d4af37 !important;
+}
+
+.dark-theme ::ng-deep .mat-mdc-select-panel .mat-mdc-option.mat-mdc-option-selected {
+  background: rgba(212, 175, 55, 0.15) !important;
+  color: #d4af37 !important;
+  font-weight: 700 !important;
+}
+
+/* Force all text in dropdown to be visible */
+.dark-theme ::ng-deep .mat-mdc-select-panel * {
+  color: #e8e8e8 !important;
+}
+
+.dark-theme ::ng-deep .mat-mdc-select-panel .mat-mdc-option:hover * {
+  color: #ffffff !important;
+}
+
+.dark-theme ::ng-deep .mat-mdc-select-panel .mat-mdc-option.mat-mdc-option-active * {
+  color: #d4af37 !important;
+}
+
+.dark-theme ::ng-deep .mat-mdc-select-panel .mat-mdc-option.mat-mdc-option-selected * {
+  color: #d4af37 !important;
+}
+
+/* Global Material Select Dropdown Light Mode Styling */
+.light-theme ::ng-deep .mat-mdc-select-panel {
+  background: #ffffff !important;
+  border: 1px solid #e1e5e9 !important;
+  border-radius: 8px !important;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.15) !important;
+}
+
+.light-theme ::ng-deep .mat-mdc-option {
+  color: #2c3e50 !important;
+  background: transparent !important;
+}
+
+.light-theme ::ng-deep .mat-mdc-option:hover {
+  background: rgba(212, 175, 55, 0.1) !important;
+  color: #2c3e50 !important;
+}
+
+.light-theme ::ng-deep .mat-mdc-option.mat-mdc-option-active {
+  background: rgba(212, 175, 55, 0.2) !important;
+  color: #d4af37 !important;
+}
+
+.light-theme ::ng-deep .mat-mdc-option.mat-mdc-option-selected {
+  background: rgba(212, 175, 55, 0.15) !important;
+  color: #d4af37 !important;
+  font-weight: 700 !important;
+}
+
+.light-theme ::ng-deep .mat-mdc-option.mat-mdc-option-selected::after {
+  content: '✓';
+  color: #d4af37;
+  font-weight: bold;
+  margin-left: 8px;
+}
+
+/* Global Dialog Dark Mode Styling */
+.dark-theme ::ng-deep .mat-mdc-dialog-container {
+  background: #252525 !important;
+  border: 2px solid #d4af37 !important;
+  border-radius: 12px !important;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.6) !important;
+}
+
+.dark-theme ::ng-deep .mat-mdc-dialog-backdrop {
+  background: rgba(0, 0, 0, 0.8) !important;
+}
+
+.dark-theme ::ng-deep .mat-mdc-dialog-title {
+  color: #e8e8e8 !important;
+  font-size: 1.5rem !important;
+  font-weight: 700 !important;
+  text-align: center !important;
+  margin-bottom: 0.5rem !important;
+  font-family: 'Bebas Neue', 'Arial Black', sans-serif !important;
+  letter-spacing: 1px !important;
+  text-transform: uppercase !important;
+}
+
+.dark-theme ::ng-deep .mat-mdc-dialog-content {
+  color: #e8e8e8 !important;
+}
+
+.dark-theme ::ng-deep .mat-mdc-dialog-subtitle {
+  color: #b8b8b8 !important;
+  font-size: 0.9rem !important;
+  text-align: center !important;
+  margin-bottom: 1.5rem !important;
+  font-weight: 500 !important;
+}
+
+/* Global Dialog Light Mode Styling */
+.light-theme ::ng-deep .mat-mdc-dialog-container {
+  background: #ffffff !important;
+  border: 2px solid #d4af37 !important;
+  border-radius: 12px !important;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.15) !important;
+}
+
+.light-theme ::ng-deep .mat-mdc-dialog-backdrop {
+  background: rgba(0, 0, 0, 0.5) !important;
+}
+
+.light-theme ::ng-deep .mat-mdc-dialog-title {
+  color: #2c3e50 !important;
+  font-size: 1.5rem !important;
+  font-weight: 700 !important;
+  text-align: center !important;
+  margin-bottom: 0.5rem !important;
+  font-family: 'Bebas Neue', 'Arial Black', sans-serif !important;
+  letter-spacing: 1px !important;
+  text-transform: uppercase !important;
+}
+
+.light-theme ::ng-deep .mat-mdc-dialog-content {
+  color: #2c3e50 !important;
+}
+
+.light-theme ::ng-deep .mat-mdc-dialog-subtitle {
+  color: #5a6c7d !important;
+  font-size: 0.9rem !important;
+  text-align: center !important;
+  margin-bottom: 1.5rem !important;
+  font-weight: 500 !important;
+}
+
+/* Task Count Badge Styling for Both Themes - Simple Text Only */
+.dark-theme .task-count {
+  color: #ffffff !important;
+  font-weight: 700 !important;
+  font-size: 1.1rem !important;
+}
+
+.light-theme .task-count {
+  color: #2c3e50 !important;
+  font-weight: 800 !important;
+  font-size: 1.1rem !important;
+}
+
+/* Light Theme (Default) */
+.light-theme {
+  --background: #fafafa;
+  --surface: #ffffff;
+  --surface-hover: #f5f5f5;
+  --text-primary: #212121;
+  --text-secondary: #757575;
+  --border: #e0e0e0;
+  --shadow: rgba(0, 0, 0, 0.1);
+  --shadow-hover: rgba(0, 0, 0, 0.15);
+}
+
+/* Dark Theme */
+.dark-theme {
+  --background: #121212;
+  --surface: #1e1e1e;
+  --surface-hover: #2c2c2c;
+  --text-primary: #ffffff;
+  --text-secondary: #b0b0b0;
+  --border: #333333;
+  --shadow: rgba(0, 0, 0, 0.3);
+  --shadow-hover: rgba(0, 0, 0, 0.5);
+
+  background-color: var(--background);
+  color: var(--text-primary);
+
+  /* Material Components Dark Theme Overrides */
+  .mat-mdc-card {
+    background-color: var(--surface);
+    color: var(--text-primary);
+  }
+
+  .mat-mdc-dialog-container {
+    --mdc-dialog-container-color: var(--surface);
+  }
+
+  .mat-mdc-form-field {
+    --mdc-outlined-text-field-container-color: var(--surface);
+    --mdc-outlined-text-field-label-text-color: var(--text-secondary);
+    --mdc-outlined-text-field-input-text-color: var(--text-primary);
+  }
+
+  .mat-mdc-select {
+    --mat-select-panel-background-color: var(--surface);
+    --mat-select-trigger-text-color: var(--text-primary);
+  }
+
+  .mat-mdc-option {
+    --mat-option-label-text-color: var(--text-primary);
+    --mat-option-hover-state-layer-color: var(--surface-hover);
+  }
+
+  .mat-mdc-menu-panel {
+    background-color: var(--surface);
+  }
+
+  .mat-mdc-menu-item {
+    color: var(--text-primary);
+
+    &:hover {
+      background-color: var(--surface-hover);
+    }
+  }
+
+  .mat-mdc-snack-bar-container {
+    --mdc-snackbar-container-color: var(--surface);
+    --mat-snack-bar-button-color: #90caf9;
+  }
+
+  input:-webkit-autofill,
+  input:-webkit-autofill:hover,
+  input:-webkit-autofill:focus,
+  input:-webkit-autofill:active {
+    -webkit-box-shadow: 0 0 0 30px var(--surface) inset !important;
+    -webkit-text-fill-color: var(--text-primary) !important;
+  }
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--background, #f1f1f1);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--border, #888);
+  border-radius: 5px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #555;
+}
+
+/* Smooth transitions for theme changes */
+* {
+  transition: background-color 0.3s ease, color 0.3s ease, border-color 0.3s ease;
+}
+
+/* Animations */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes slideIn {
+  from {
+    transform: translateX(-20px);
+    opacity: 0;
+  }
+  to {
+    transform: translateX(0);
+    opacity: 1;
+  }
+}
+
+@keyframes pulse {
+  0%, 100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.05);
+  }
+}
+
+.fade-in {
+  animation: fadeIn 0.3s ease-out;
+}
+
+.slide-in {
+  animation: slideIn 0.4s ease-out;
+}
+
+/* Utility classes */
+.elevation-1 {
+  box-shadow: 0 2px 4px var(--shadow);
+}
+
+.elevation-2 {
+  box-shadow: 0 4px 8px var(--shadow);
+}
+
+.elevation-3 {
+  box-shadow: 0 8px 16px var(--shadow);
+}
+
+/* Focus visible styles */
+*:focus-visible {
+  outline: 2px solid #3f51b5;
+  outline-offset: 2px;
+}
+
+/* Loading spinner */
+.spinner {
+  display: inline-block;
+  width: 20px;
+  height: 20px;
+  border: 3px solid rgba(255, 255, 255, 0.3);
+  border-radius: 50%;
+  border-top-color: #fff;
+  animation: spin 0.6s linear infinite;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* Toast notifications style */
+.success-snackbar {
+  --mdc-snackbar-container-color: #4caf50 !important;
+  --mdc-snackbar-supporting-text-color: white !important;
+}
+
+.error-snackbar {
+  --mdc-snackbar-container-color: #f44336 !important;
+  --mdc-snackbar-supporting-text-color: white !important;
+}
+
+.info-snackbar {
+  --mdc-snackbar-container-color: #2196f3 !important;
+  --mdc-snackbar-supporting-text-color: white !important;
+}

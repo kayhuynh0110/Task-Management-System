@@ -1,0 +1,20 @@
+{
+  "name": "auth-auth",
+  "$schema": "../../../node_modules/nx/schemas/project-schema.json",
+  "sourceRoot": "libs/auth/auth/src",
+  "projectType": "library",
+  "tags": [],
+  "targets": {
+    "build": {
+      "executor": "@nx/js:tsc",
+      "outputs": ["{options.outputPath}"],
+      "dependsOn": ["data-data:build"],
+      "options": {
+        "outputPath": "dist/libs/auth/auth",
+        "main": "libs/auth/auth/src/index.ts",
+        "tsConfig": "libs/auth/auth/tsconfig.lib.json",
+        "assets": ["libs/auth/auth/*.md"]
+      }
+    }
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "extends": "./tsconfig.json",
+  "compilerOptions": {
+    "outDir": "../dist/out-tsc",
+    "baseUrl": ".",
+    "types": [],
+    "paths": {
+      "@turbovets-taskmgr/auth": ["../libs/auth/auth/src/index.ts"],
+      "@turbovets-taskmgr/data": ["../libs/data/data/src/index.ts"]
+    }
+  },
+  "files": ["src/main.ts"],
+  "include": ["src/**/*.d.ts"],
+  "exclude": ["jest.config.ts", "src/**/*.test.ts", "src/**/*.spec.ts"]
+}

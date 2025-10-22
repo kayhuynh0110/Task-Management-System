@@ -1,0 +1,1143 @@
+// TurboVets Military-Style Theme - Enterprise Edition
+// Dark Theme Variables
+$military-dark: #1e1e1e;
+$military-darker: #121212;
+$military-medium: #2a2a2a;
+$military-light: #3a3a3a;
+$military-card: #252525;
+$gold-accent: #d4af37;
+$gold-hover: #b8941f;
+$gold-light: #f4d03f;
+$text-light: #ffffff;
+$text-primary: #e8e8e8;
+$text-secondary: #b8b8b8;
+$text-muted: #9a9a9a;
+$border-subtle: #404040;
+
+// Light Theme Variables
+$light-bg: #f8f9fa;
+$light-surface: #ffffff;
+$light-card: #ffffff;
+$light-border: #e1e5e9;
+$light-text-primary: #2c3e50;
+$light-text-secondary: #5a6c7d;
+$light-text-muted: #8a9ba8;
+$light-accent: #d4af37;
+$light-accent-hover: #b8941f;
+
+.toolbar {
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+
+  &.military-toolbar {
+    background: linear-gradient(135deg, $military-medium 0%, $military-dark 100%);
+    color: $text-primary;
+    border-bottom: 2px solid $gold-accent;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.4);
+    padding: 0.75rem 1.5rem;
+    height: auto;
+    min-height: 64px;
+
+    // Light theme override
+    :host-context(.light-theme) & {
+      background: linear-gradient(135deg, $light-surface 0%, lighten($light-bg, 2%) 100%);
+      color: $light-text-primary;
+      border-bottom: 2px solid $light-accent;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+      
+      // Ensure all toolbar elements are visible
+      .toolbar-brand,
+      .user-info,
+      .toolbar-action {
+        color: $light-text-primary;
+      }
+    }
+  }
+
+  .toolbar-brand {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+
+    .toolbar-logo {
+      width: 40px;
+      height: auto;
+      filter: brightness(0) invert(1);
+
+      // Light theme override
+      :host-context(.light-theme) & {
+        filter: brightness(0) invert(0);
+      }
+    }
+
+    .toolbar-title {
+      display: flex;
+      flex-direction: column;
+      gap: 0.15rem;
+
+      .main-title {
+        font-size: 1.25rem;
+        font-weight: 700;
+        letter-spacing: 2px;
+        color: $gold-accent;
+        font-family: 'Bebas Neue', 'Arial Black', sans-serif;
+
+        // Light theme override
+        :host-context(.light-theme) & {
+          color: $light-accent;
+        }
+      }
+
+      .sub-title {
+        font-size: 0.75rem;
+        color: $text-muted;
+        font-weight: 500;
+        letter-spacing: 0.5px;
+        text-transform: uppercase;
+
+        // Light theme override
+        :host-context(.light-theme) & {
+          color: $light-text-secondary;
+        }
+      }
+    }
+  }
+
+  .spacer {
+    flex: 1;
+  }
+
+      .user-info {
+        display: flex;
+        align-items: center;
+        gap: 0.75rem;
+        margin-right: 1.5rem;
+        padding: 0.5rem 1rem;
+        background: rgba($gold-accent, 0.1);
+        border: 1px solid rgba($gold-accent, 0.3);
+        border-radius: 6px;
+
+        mat-icon {
+          color: $gold-accent;
+        }
+
+        .user-details {
+          display: flex;
+          flex-direction: column;
+          gap: 0.1rem;
+
+          .user-name {
+            font-size: 0.9rem;
+            font-weight: 600;
+            color: $text-light;
+          }
+
+          .user-role {
+            font-size: 0.7rem;
+            color: $gold-accent;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            font-weight: 700;
+          }
+        }
+
+        // Light theme override
+        :host-context(.light-theme) & {
+          background: rgba($light-accent, 0.1);
+          border: 1px solid rgba($light-accent, 0.3);
+
+          mat-icon {
+            color: $light-accent;
+          }
+
+          .user-details {
+            .user-name {
+              color: $light-text-primary;
+            }
+
+            .user-role {
+              color: $light-accent;
+            }
+          }
+        }
+      }
+
+  .toolbar-action {
+    color: $text-light;
+    transition: all 0.3s ease;
+
+    &:hover {
+      background: rgba($gold-accent, 0.2);
+      color: $gold-accent;
+    }
+
+    mat-icon {
+      color: inherit;
+    }
+
+    // Light theme override
+    :host-context(.light-theme) & {
+      color: $light-text-primary;
+
+      &:hover {
+        background: rgba($light-accent, 0.2);
+        color: $light-accent;
+      }
+
+      mat-icon {
+        color: inherit;
+      }
+    }
+  }
+}
+
+.dashboard-container {
+  padding: 2rem;
+  max-width: 1920px;
+  margin: 0 auto;
+  background: linear-gradient(180deg, $military-darker 0%, darken($military-dark, 2%) 100%);
+  min-height: calc(100vh - 64px);
+
+  // Light theme override
+  :host-context(.light-theme) & {
+    background: linear-gradient(180deg, $light-bg 0%, lighten($light-bg, 1%) 100%);
+  }
+}
+
+.stats-section {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 1.5rem;
+  margin-bottom: 2.5rem;
+
+  .stat-card {
+    background: linear-gradient(135deg, $military-card 0%, lighten($military-card, 3%) 100%);
+    border: 1px solid $border-subtle;
+    border-radius: 10px;
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.3);
+    transition: all 0.3s ease;
+    position: relative;
+    overflow: hidden;
+
+    &::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 3px;
+      background: linear-gradient(90deg, $gold-accent, $gold-light);
+    }
+
+    &:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 8px 24px rgba($gold-accent, 0.3);
+      border-color: rgba($gold-accent, 0.4);
+      background: linear-gradient(135deg, lighten($military-card, 2%) 0%, lighten($military-card, 5%) 100%);
+    }
+
+    // Light theme override
+    :host-context(.light-theme) & {
+      background: linear-gradient(135deg, $light-card 0%, lighten($light-card, 1%) 100%);
+      border: 1px solid $light-border;
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.1);
+
+      &::before {
+        background: linear-gradient(90deg, $light-accent, $light-accent-hover);
+      }
+
+      &:hover {
+        box-shadow: 0 8px 24px rgba($light-accent, 0.2);
+        border-color: rgba($light-accent, 0.4);
+        background: linear-gradient(135deg, lighten($light-card, 1%) 0%, lighten($light-card, 3%) 100%);
+      }
+    }
+
+    mat-card-content {
+      text-align: center;
+      padding: 2rem 1.5rem;
+
+      .stat-value {
+        font-size: 3rem;
+        font-weight: 700;
+        color: $text-light;
+        margin-bottom: 0.75rem;
+        font-family: 'Bebas Neue', 'Arial Black', sans-serif;
+        letter-spacing: 1px;
+        text-shadow: 0 2px 8px rgba($gold-accent, 0.3);
+
+        // Light theme override
+        :host-context(.light-theme) & {
+          color: $light-text-primary;
+          text-shadow: 0 2px 8px rgba($light-accent, 0.2);
+        }
+      }
+
+      .stat-label {
+        font-size: 0.8rem;
+        color: $text-secondary;
+        text-transform: uppercase;
+        letter-spacing: 1.5px;
+        font-weight: 700;
+
+        // Light theme override
+        :host-context(.light-theme) & {
+          color: $light-text-secondary;
+        }
+      }
+
+      .progress-bar {
+        margin-top: 1.25rem;
+        height: 6px;
+        border-radius: 3px;
+        overflow: hidden;
+        background: rgba($military-medium, 0.1);
+
+        ::ng-deep .mat-mdc-progress-bar-fill::after {
+          background: linear-gradient(90deg, $gold-accent, $gold-hover);
+        }
+      }
+    }
+  }
+}
+
+.filter-section {
+  display: flex;
+  gap: 1.25rem;
+  margin-bottom: 2.5rem;
+  align-items: center;
+  flex-wrap: wrap;
+  padding: 1.5rem;
+  background: $military-card;
+  border: 1px solid $border-subtle;
+  border-radius: 10px;
+  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.3);
+
+  // Light theme override
+  :host-context(.light-theme) & {
+    background: $light-card;
+    border: 1px solid $light-border;
+    box-shadow: 0 2px 12px rgba(0, 0, 0, 0.1);
+  }
+
+  .search-field,
+  .category-filter {
+    ::ng-deep {
+      .mdc-text-field--outlined {
+        .mdc-notched-outline__leading,
+        .mdc-notched-outline__notch,
+        .mdc-notched-outline__trailing {
+          border-color: $border-subtle;
+        }
+
+        &:hover .mdc-notched-outline {
+          .mdc-notched-outline__leading,
+          .mdc-notched-outline__notch,
+          .mdc-notched-outline__trailing {
+            border-color: rgba($gold-accent, 0.5);
+          }
+        }
+
+        &.mdc-text-field--focused .mdc-notched-outline {
+          .mdc-notched-outline__leading,
+          .mdc-notched-outline__notch,
+          .mdc-notched-outline__trailing {
+            border-color: $gold-accent;
+          }
+        }
+      }
+
+      .mat-mdc-form-field-label {
+        color: $text-primary;
+        font-weight: 600;
+
+        // Light theme override
+        :host-context(.light-theme) & {
+          color: $light-text-primary;
+        }
+      }
+
+      .mat-mdc-select-value {
+        color: $text-primary;
+        font-weight: 500;
+
+        // Light theme override
+        :host-context(.light-theme) & {
+          color: $light-text-primary;
+        }
+      }
+
+      .mat-mdc-select-arrow {
+        color: $text-secondary;
+
+        // Light theme override
+        :host-context(.light-theme) & {
+          color: $light-text-secondary;
+        }
+      }
+
+      .mat-mdc-select-placeholder {
+        color: $text-muted;
+
+        // Light theme override
+        :host-context(.light-theme) & {
+          color: $light-text-muted;
+        }
+      }
+    }
+  }
+
+  // Material Select Dropdown Styling for Dark Mode
+  ::ng-deep .mat-mdc-select-panel {
+    background: $military-card !important;
+    border: 1px solid $border-subtle !important;
+    border-radius: 8px !important;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4) !important;
+
+    // Force dark mode styling
+    .mat-mdc-option {
+      color: $text-primary !important;
+      background: transparent !important;
+    }
+
+    .mat-mdc-option:hover {
+      background: rgba($gold-accent, 0.1) !important;
+      color: $text-light !important;
+    }
+
+    .mat-mdc-option.mat-mdc-option-active {
+      background: rgba($gold-accent, 0.2) !important;
+      color: $gold-accent !important;
+    }
+
+    .mat-mdc-option.mat-mdc-option-selected {
+      background: rgba($gold-accent, 0.15) !important;
+      color: $gold-accent !important;
+      font-weight: 700 !important;
+    }
+
+    // Light theme override
+    :host-context(.light-theme) & {
+      background: $light-card !important;
+      border: 1px solid $light-border !important;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.15) !important;
+
+      .mat-mdc-option {
+        color: $light-text-primary !important;
+      }
+
+      .mat-mdc-option:hover {
+        background: rgba($light-accent, 0.1) !important;
+        color: $light-text-primary !important;
+      }
+
+      .mat-mdc-option.mat-mdc-option-active {
+        background: rgba($light-accent, 0.2) !important;
+        color: $light-accent !important;
+      }
+
+      .mat-mdc-option.mat-mdc-option-selected {
+        background: rgba($light-accent, 0.15) !important;
+        color: $light-accent !important;
+      }
+    }
+  }
+
+  // Additional global dropdown styling for dark mode
+  ::ng-deep .mat-mdc-select-panel.mat-mdc-select-panel {
+    background: $military-card !important;
+    border: 1px solid $border-subtle !important;
+    border-radius: 8px !important;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4) !important;
+  }
+
+  // Force dark theme for dropdown in dark mode
+  :host-context(.dark-theme) ::ng-deep .mat-mdc-select-panel {
+    background: $military-card !important;
+    border: 1px solid $border-subtle !important;
+    border-radius: 8px !important;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4) !important;
+  }
+
+    .mat-mdc-option {
+      color: $text-primary !important;
+      background: transparent !important;
+      transition: all 0.2s ease !important;
+
+      &:hover {
+        background: rgba($gold-accent, 0.1) !important;
+        color: $text-light !important;
+      }
+
+      &.mat-mdc-option-active {
+        background: rgba($gold-accent, 0.2) !important;
+        color: $gold-accent !important;
+        font-weight: 600 !important;
+      }
+
+      &.mat-mdc-option-selected {
+        background: rgba($gold-accent, 0.15) !important;
+        color: $gold-accent !important;
+        font-weight: 700 !important;
+
+        &::after {
+          content: '✓';
+          color: $gold-accent;
+          font-weight: bold;
+          margin-left: 8px;
+        }
+      }
+
+      .mat-mdc-option-text {
+        color: inherit !important;
+      }
+
+      // Light theme override
+      :host-context(.light-theme) & {
+        color: $light-text-primary !important;
+
+        &:hover {
+          background: rgba($light-accent, 0.1) !important;
+          color: $light-text-primary !important;
+        }
+
+        &.mat-mdc-option-active {
+          background: rgba($light-accent, 0.2) !important;
+          color: $light-accent !important;
+        }
+
+        &.mat-mdc-option-selected {
+          background: rgba($light-accent, 0.15) !important;
+          color: $light-accent !important;
+
+          &::after {
+            color: $light-accent;
+          }
+        }
+      }
+    }
+  }
+
+  .search-field {
+    flex: 1;
+    min-width: 250px;
+
+    ::ng-deep {
+      .mat-mdc-form-field-label {
+        color: $text-primary !important;
+        font-weight: 600 !important;
+      }
+
+      input {
+        color: $text-primary !important;
+      }
+
+      .mat-mdc-form-field-hint {
+        color: $text-muted !important;
+      }
+    }
+  }
+
+  .category-filter {
+    min-width: 200px;
+
+    ::ng-deep {
+      .mat-mdc-form-field-label {
+        color: $text-primary !important;
+        font-weight: 600 !important;
+      }
+    }
+  }
+
+  .add-task-button {
+    background: linear-gradient(45deg, $gold-accent, $gold-hover);
+    color: $military-darker;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    padding: 0 2rem;
+    height: 48px;
+    border-radius: 6px;
+    box-shadow: 0 4px 12px rgba($gold-accent, 0.3);
+    transition: all 0.3s ease;
+
+    &:hover {
+      background: linear-gradient(45deg, lighten($gold-accent, 5%), $gold-accent);
+      transform: translateY(-2px);
+      box-shadow: 0 6px 16px rgba($gold-accent, 0.4);
+    }
+
+    mat-icon {
+      margin-right: 0.5rem;
+    }
+  }
+
+.loading-bar {
+  margin-bottom: 1rem;
+}
+
+.kanban-board {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+  gap: 2rem;
+  min-height: 500px;
+
+  .kanban-column {
+    display: flex;
+    flex-direction: column;
+    background: $military-card;
+    border: 1px solid $border-subtle;
+    border-radius: 12px;
+    padding: 0;
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.4);
+    overflow: hidden;
+
+    // Light theme override
+    :host-context(.light-theme) & {
+      background: $light-card;
+      border: 1px solid $light-border;
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.1);
+
+      .column-header {
+        .task-count {
+          background: rgba($light-accent, 0.8);
+          color: white;
+          border: 1px solid rgba($light-accent, 0.9);
+          box-shadow: 0 2px 4px rgba($light-accent, 0.3);
+
+          &:hover {
+            background: rgba($light-accent, 0.9);
+            transform: scale(1.05);
+          }
+        }
+      }
+    }
+
+    .column-header {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      padding: 1.25rem 1.5rem;
+      margin-bottom: 0;
+      color: white;
+      font-weight: 700;
+      position: relative;
+      overflow: hidden;
+
+      &::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: -50%;
+        width: 200%;
+        height: 100%;
+        background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.1), transparent);
+        animation: shimmer 3s infinite;
+      }
+
+      .task-count {
+        background: rgba(255, 255, 255, 0.2);
+        color: white;
+        font-size: 0.875rem;
+        font-weight: 600;
+        padding: 0.25rem 0.75rem;
+        border-radius: 12px;
+        border: 1px solid rgba(255, 255, 255, 0.3);
+        backdrop-filter: blur(4px);
+        min-width: 24px;
+        text-align: center;
+        transition: all 0.2s ease;
+        box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+
+        &:hover {
+          background: rgba(255, 255, 255, 0.3);
+          transform: scale(1.05);
+        }
+      }
+
+      h2 {
+        margin: 0;
+        font-size: 1.2rem;
+        flex: 1;
+        text-transform: uppercase;
+        letter-spacing: 1.5px;
+        font-family: 'Bebas Neue', 'Arial Black', sans-serif;
+      }
+
+          .task-count {
+            font-weight: 700;
+            color: $text-light;
+            font-size: 1.1rem;
+
+            // Light theme override
+            :host-context(.light-theme) & {
+              color: $light-text-primary;
+              font-weight: 800;
+            }
+          }
+    }
+
+    .todo-header {
+      background: linear-gradient(135deg, $military-light 0%, $military-medium 100%);
+      border-bottom: 3px solid $gold-accent;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+    }
+
+    .in-progress-header {
+      background: linear-gradient(135deg, #8b7335 0%, #6b5828 100%);
+      border-bottom: 3px solid $gold-light;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+    }
+
+    .done-header {
+      background: linear-gradient(135deg, #3d6642 0%, #2d5030 100%);
+      border-bottom: 3px solid #6fbf73;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+    }
+
+    .task-list {
+      flex: 1;
+      min-height: 400px;
+      padding: 1rem;
+      background: transparent;
+      border-radius: 0;
+      transition: background 0.2s;
+
+      &.cdk-drop-list-dragging {
+        background: rgba($gold-accent, 0.05);
+      }
+    }
+  }
+}
+
+@keyframes shimmer {
+  0% {
+    transform: translateX(-100%);
+  }
+  100% {
+    transform: translateX(100%);
+  }
+}
+
+.task-card {
+  margin-bottom: 1.25rem;
+  cursor: move;
+  transition: all 0.3s ease;
+  background: lighten($military-card, 5%);
+  border: 1px solid $border-subtle;
+  border-radius: 10px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+  position: relative;
+  overflow: hidden;
+
+  &::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 0;
+    bottom: 0;
+    width: 4px;
+    background: linear-gradient(180deg, $gold-accent, $gold-hover);
+  }
+
+  &:hover {
+    box-shadow: 0 6px 20px rgba($gold-accent, 0.3);
+    transform: translateY(-3px);
+    border-color: rgba($gold-accent, 0.5);
+    background: lighten($military-card, 7%);
+  }
+
+  // Light theme override
+  :host-context(.light-theme) & {
+    background: lighten($light-card, 2%);
+    border: 1px solid $light-border;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+
+    &::before {
+      background: linear-gradient(180deg, $light-accent, $light-accent-hover);
+    }
+
+    &:hover {
+      box-shadow: 0 6px 20px rgba($light-accent, 0.2);
+      border-color: rgba($light-accent, 0.5);
+      background: lighten($light-card, 4%);
+    }
+  }
+
+  &.cdk-drag-animating {
+    transition: transform 250ms cubic-bezier(0, 0, 0.2, 1);
+  }
+
+  &.cdk-drag-placeholder {
+    opacity: 0.4;
+    background: rgba($gold-accent, 0.1);
+    border: 2px dashed $gold-accent;
+  }
+
+  mat-card-header {
+    display: flex;
+    align-items: flex-start;
+    padding-bottom: 0.75rem;
+
+    mat-card-title {
+      flex: 1;
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: $text-primary;
+      margin: 0;
+      letter-spacing: 0.3px;
+
+      // Light theme override
+      :host-context(.light-theme) & {
+        color: $light-text-primary;
+      }
+    }
+
+    .task-menu-button {
+      width: 32px;
+      height: 32px;
+      line-height: 32px;
+      transition: all 0.2s ease;
+
+      &:hover {
+        background: rgba($gold-accent, 0.1);
+        color: $gold-accent;
+      }
+
+      mat-icon {
+        font-size: 20px;
+      }
+    }
+  }
+
+  mat-card-content {
+    padding-top: 0.5rem;
+
+    .task-description {
+      margin: 0 0 1.25rem 0;
+      color: $text-secondary;
+      font-size: 0.9rem;
+      line-height: 1.6;
+      max-height: 3em;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+
+      // Light theme override
+      :host-context(.light-theme) & {
+        color: $light-text-secondary;
+      }
+    }
+
+    .task-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.75rem;
+
+      mat-chip {
+        font-size: 0.7rem;
+        height: 26px;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+      }
+
+      .priority-badge {
+        padding: 0.35rem 0.75rem;
+        border-radius: 6px;
+        color: white;
+        font-size: 0.7rem;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+        box-shadow: 0 2px 6px rgba(0, 0, 0, 0.15);
+      }
+    }
+  }
+
+  &.done-task {
+    opacity: 0.85;
+    background: linear-gradient(135deg, lighten($military-card, 3%) 0%, $military-card 100%);
+
+    &::before {
+      background: linear-gradient(180deg, #6fbf73, #5aa85f);
+    }
+
+    mat-card-title,
+    .task-description {
+      text-decoration: line-through;
+      color: $text-muted;
+    }
+  }
+}
+
+/* Responsive Design */
+@media (max-width: 1200px) {
+  .kanban-board {
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  }
+}
+
+@media (max-width: 768px) {
+  .dashboard-container {
+    padding: 1rem;
+  }
+
+  .stats-section {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .filter-section {
+    flex-direction: column;
+
+    .search-field,
+    .category-filter,
+    .add-task-button {
+      width: 100%;
+    }
+  }
+
+  .kanban-board {
+    grid-template-columns: 1fr;
+  }
+
+  .toolbar {
+    .user-info {
+      display: none;
+    }
+
+    .toolbar-title {
+      font-size: 1rem;
+    }
+  }
+}
+
+@media (max-width: 480px) {
+  .stats-section {
+    grid-template-columns: 1fr;
+  }
+
+  .task-card {
+    mat-card-header {
+      mat-card-title {
+        font-size: 0.9rem;
+      }
+    }
+  }
+}
+
+/* Keyboard Shortcuts Overlay - Military Theme */
+.keyboard-shortcuts-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.8);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 2000;
+  animation: fadeIn 0.2s ease-out;
+
+  .shortcuts-card {
+    max-width: 500px;
+    width: 90%;
+    background: $military-card;
+    border: 2px solid $gold-accent;
+    border-radius: 12px;
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.6);
+    animation: slideIn 0.3s ease-out;
+
+    mat-card-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 1.5rem 1.5rem 1rem;
+      border-bottom: 2px solid $border-subtle;
+
+      mat-card-title {
+        display: flex;
+        align-items: center;
+        gap: 0.75rem;
+        margin: 0;
+        font-size: 1.25rem;
+        font-weight: 700;
+        color: $text-primary;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+        font-family: 'Bebas Neue', 'Arial Black', sans-serif;
+      }
+
+      button {
+        color: $text-secondary;
+        transition: all 0.2s ease;
+
+        &:hover {
+          color: $gold-accent;
+          background: rgba($gold-accent, 0.1);
+        }
+      }
+    }
+
+    mat-card-content {
+      padding: 1.5rem;
+    }
+  }
+
+  .shortcut-list {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+
+    .shortcut-item {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      padding: 1rem;
+      background: linear-gradient(135deg, $military-dark 0%, lighten($military-dark, 3%) 100%);
+      border: 1px solid $border-subtle;
+      border-radius: 8px;
+      transition: all 0.2s ease;
+
+      &:hover {
+        background: linear-gradient(135deg, lighten($military-dark, 2%) 0%, lighten($military-dark, 5%) 100%);
+        border-color: rgba($gold-accent, 0.3);
+      }
+
+      kbd {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        padding: 0.5rem 0.75rem;
+        background: linear-gradient(135deg, $military-medium 0%, $military-light 100%);
+        border: 1px solid $border-subtle;
+        border-radius: 6px;
+        font-family: 'Courier New', monospace;
+        font-size: 0.875rem;
+        font-weight: 700;
+        color: $text-primary;
+        box-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+        min-width: 40px;
+        text-align: center;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+      }
+
+      span {
+        flex: 1;
+        color: $text-primary;
+        font-weight: 500;
+      }
+
+      .drag-hint {
+        width: 100%;
+        text-align: center;
+        font-style: italic;
+        color: $text-secondary;
+        padding: 0.75rem;
+        background: linear-gradient(135deg, rgba($gold-accent, 0.1) 0%, rgba($gold-accent, 0.05) 100%);
+        border-radius: 6px;
+        border: 1px solid rgba($gold-accent, 0.2);
+      }
+    }
+  }
+}
+
+/* Enhanced drag-drop feedback */
+.cdk-drag-preview {
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.3);
+  transform: rotate(3deg);
+  opacity: 0.9;
+}
+
+.cdk-drag-animating {
+  transition: transform 250ms cubic-bezier(0, 0, 0.2, 1);
+}
+
+.task-list.cdk-drop-list-dragging .task-card:not(.cdk-drag-placeholder) {
+  transition: transform 250ms cubic-bezier(0, 0, 0.2, 1);
+}
+
+/* Pulse animation for new tasks */
+@keyframes pulseGlow {
+  0%, 100% {
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+  }
+  50% {
+    box-shadow: 0 4px 12px rgba(63, 81, 181, 0.3);
+  }
+}
+
+.task-card.new-task {
+  animation: pulseGlow 1s ease-in-out;
+}
+
+/* Toolbar enhancements */
+.toolbar {
+  button[mat-icon-button] {
+    transition: transform 0.2s ease;
+
+    &:hover {
+      transform: scale(1.1);
+    }
+
+    &:active {
+      transform: scale(0.95);
+    }
+  }
+}
+
+/* Dark theme specific enhancements */
+:host-context(.dark-theme) {
+  .kanban-column {
+    background: var(--surface, #1e1e1e);
+    
+    .column-header {
+      box-shadow: 0 4px 8px rgba(0, 0, 0, 0.3);
+    }
+  }
+
+  .task-card {
+    background: var(--surface, #2c2c2c);
+    border: 1px solid var(--border, #333);
+
+    &:hover {
+      box-shadow: 0 4px 12px rgba(255, 255, 255, 0.1);
+    }
+  }
+
+  .stat-card {
+    background: var(--surface, #1e1e1e);
+    border: 1px solid var(--border, #333);
+
+    .stat-value {
+      color: #90caf9;
+    }
+  }
+
+  .keyboard-shortcuts-overlay {
+    .shortcuts-card {
+      background: var(--surface, #1e1e1e);
+      border: 1px solid var(--border, #333);
+    }
+  }
+}
+
+/* Angular Material Badge Content Centering Fix */
+::ng-deep .mat-badge-content {
+  position: absolute !important;
+  top: 50% !important;
+  left: 50% !important;
+  transform: translate(-50%, -50%) !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+}
+
+

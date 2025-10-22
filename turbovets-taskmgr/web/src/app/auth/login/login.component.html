@@ -1,0 +1,84 @@
+<div class="login-container">
+  <div class="login-background"></div>
+  
+  <mat-card class="login-card">
+    <div class="login-header">
+      <img src="assets/turbovets-logo.svg" alt="TurboVets" class="login-logo">
+      <h1 class="main-title">TurboVets Task Manager</h1>
+      <p class="mission-subtitle">Your Mission. Our Precision.</p>
+      <div class="divider"></div>
+    </div>
+    
+    <mat-card-content>
+      <form [formGroup]="loginForm" (ngSubmit)="onSubmit()">
+        <mat-form-field appearance="outline" class="full-width military-field">
+          <mat-label>Email Address</mat-label>
+          <input 
+            matInput 
+            type="email" 
+            formControlName="email"
+            placeholder="your@turbovets.com"
+            autocomplete="email"
+          >
+          <mat-error *ngIf="loginForm.get('email')?.hasError('required')">
+            Email is required
+          </mat-error>
+          <mat-error *ngIf="loginForm.get('email')?.hasError('email')">
+            Please enter a valid email
+          </mat-error>
+        </mat-form-field>
+
+        <mat-form-field appearance="outline" class="full-width military-field">
+          <mat-label>Password</mat-label>
+          <input 
+            matInput 
+            type="password" 
+            formControlName="password"
+            placeholder="Enter your password"
+            autocomplete="current-password"
+          >
+          <mat-error *ngIf="loginForm.get('password')?.hasError('required')">
+            Password is required
+          </mat-error>
+          <mat-error *ngIf="loginForm.get('password')?.hasError('minlength')">
+            Password must be at least 6 characters
+          </mat-error>
+        </mat-form-field>
+
+        <button 
+          mat-raised-button 
+          type="submit"
+          class="full-width login-button military-button"
+          [disabled]="!loginForm.valid || loading"
+        >
+          <mat-spinner *ngIf="loading" diameter="20" class="button-spinner"></mat-spinner>
+          <span *ngIf="!loading">SECURE ACCESS →</span>
+        </button>
+      </form>
+
+      <div class="demo-credentials">
+        <h3>Demo Access</h3>
+        <p class="demo-subtitle">Built by Veterans. For Veterans.</p>
+        <div class="credential-cards">
+          <div class="credential-card">
+            <div class="role-badge owner">OWNER</div>
+            <div class="credentials">owner&#64;turbovets.com / owner123</div>
+          </div>
+          <div class="credential-card">
+            <div class="role-badge admin">ADMIN</div>
+            <div class="credentials">admin&#64;turbovets.com / admin123</div>
+          </div>
+          <div class="credential-card">
+            <div class="role-badge viewer">VIEWER</div>
+            <div class="credentials">viewer&#64;turbovets.com / viewer123</div>
+          </div>
+        </div>
+      </div>
+    </mat-card-content>
+
+    <div class="login-footer">
+      <p>Secure, free, and built with purpose. No gimmicks. No exploitation.</p>
+    </div>
+  </mat-card>
+</div>
+

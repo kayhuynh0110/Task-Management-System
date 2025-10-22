@@ -1,0 +1,426 @@
+// Military-themed color palette
+$military-darker: #1a1f2e;
+$military-dark: #252b3b;
+$military-card: #2d3447;
+$gold-accent: #d4af37;
+$gold-hover: #e5c158;
+$text-light: #e8eaf0;
+$text-primary: #c5c9d6;
+$text-muted: #9196a5;
+$border-subtle: rgba(212, 175, 55, 0.15);
+
+// Light theme colors
+$light-bg: #f5f7fa;
+$light-surface: #ffffff;
+$light-card: #ffffff;
+$light-accent: #1976d2;
+$light-text-primary: #2c3e50;
+$light-text-secondary: #5a6c7d;
+$light-text-muted: #95a5a6;
+$light-border: #e0e6ed;
+
+.toolbar {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+
+  &.military-toolbar {
+    background: linear-gradient(135deg, $military-dark 0%, $military-darker 100%);
+    color: $text-light;
+    border-bottom: 2px solid $gold-accent;
+
+    :host-context(.light-theme) & {
+      background: linear-gradient(135deg, $light-surface 0%, lighten($light-bg, 2%) 100%);
+      color: $light-text-primary;
+      border-bottom: 2px solid $light-accent;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+    }
+  }
+
+  .toolbar-logo {
+    height: 32px;
+    width: auto;
+    margin-right: 1rem;
+
+    :host-context(.light-theme) & {
+      filter: brightness(0) invert(0);
+    }
+  }
+
+  .toolbar-brand {
+    display: flex;
+    align-items: center;
+    font-weight: 700;
+  }
+
+  .toolbar-title {
+    display: flex;
+    flex-direction: column;
+    line-height: 1.2;
+
+    .main-title {
+      font-size: 1.2rem;
+      font-weight: 800;
+      letter-spacing: 2px;
+      color: $gold-accent;
+
+      :host-context(.light-theme) & {
+        color: $light-accent;
+      }
+    }
+
+    .sub-title {
+      font-size: 0.75rem;
+      color: $text-muted;
+      letter-spacing: 1px;
+
+      :host-context(.light-theme) & {
+        color: $light-text-secondary;
+      }
+    }
+  }
+
+  .spacer {
+    flex: 1;
+  }
+
+  .user-info {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    margin-right: 1rem;
+    padding: 0.5rem 1rem;
+    background: rgba($gold-accent, 0.1);
+    border-radius: 8px;
+    border: 1px solid rgba($gold-accent, 0.2);
+
+    :host-context(.light-theme) & {
+      background: rgba($light-accent, 0.1);
+      border: 1px solid rgba($light-accent, 0.3);
+
+      mat-icon {
+        color: $light-accent;
+      }
+    }
+
+    .user-details {
+      display: flex;
+      flex-direction: column;
+      line-height: 1.3;
+
+      .user-name {
+        font-weight: 600;
+        font-size: 0.9rem;
+      }
+
+      .user-role {
+        font-size: 0.75rem;
+        color: $text-muted;
+        text-transform: uppercase;
+      }
+    }
+  }
+
+  .toolbar-action {
+    color: $text-light;
+
+    :host-context(.light-theme) & {
+      color: $light-text-primary;
+
+      &:hover {
+        background: rgba($light-accent, 0.2);
+        color: $light-accent;
+      }
+    }
+  }
+}
+
+.audit-container {
+  padding: 2rem;
+  min-height: calc(100vh - 64px);
+  background: linear-gradient(180deg, $military-darker 0%, $military-dark 100%);
+
+  :host-context(.light-theme) & {
+    background: linear-gradient(180deg, $light-bg 0%, lighten($light-bg, 1%) 100%);
+  }
+
+  .header-section {
+    margin-bottom: 2rem;
+    
+    h1 {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      color: $gold-accent;
+      font-size: 2rem;
+      font-weight: 700;
+      margin: 0 0 0.5rem 0;
+
+      :host-context(.light-theme) & {
+        color: $light-accent;
+      }
+
+      mat-icon {
+        font-size: 2rem;
+        width: 2rem;
+        height: 2rem;
+      }
+    }
+
+    .subtitle {
+      color: $text-muted;
+      margin: 0;
+      font-size: 1rem;
+
+      :host-context(.light-theme) & {
+        color: $light-text-secondary;
+      }
+    }
+  }
+
+  .loading-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 4rem;
+    color: $text-primary;
+
+    :host-context(.light-theme) & {
+      color: $light-text-primary;
+    }
+
+    p {
+      margin-top: 1rem;
+      font-size: 1.1rem;
+    }
+  }
+
+  .error-card {
+    background: linear-gradient(135deg, $military-card 0%, lighten($military-card, 3%) 100%);
+    border: 1px solid rgba(244, 67, 54, 0.3);
+
+    :host-context(.light-theme) & {
+      background: $light-card;
+      border: 1px solid rgba(244, 67, 54, 0.2);
+    }
+
+    mat-card-content {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 3rem;
+      color: $text-primary;
+
+      :host-context(.light-theme) & {
+        color: $light-text-primary;
+      }
+
+      mat-icon {
+        font-size: 3rem;
+        width: 3rem;
+        height: 3rem;
+        margin-bottom: 1rem;
+      }
+
+      p {
+        margin: 1rem 0;
+        font-size: 1.1rem;
+      }
+    }
+  }
+
+  .audit-card {
+    background: $military-card;
+    border: 1px solid $border-subtle;
+    border-radius: 12px;
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.4);
+
+    :host-context(.light-theme) & {
+      background: $light-card;
+      border: 1px solid $light-border;
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.1);
+    }
+
+    .empty-state {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 4rem;
+      color: $text-muted;
+
+      :host-context(.light-theme) & {
+        color: $light-text-muted;
+      }
+
+      mat-icon {
+        font-size: 4rem;
+        width: 4rem;
+        height: 4rem;
+        margin-bottom: 1rem;
+      }
+
+      p {
+        font-size: 1.2rem;
+      }
+    }
+
+    .table-container {
+      overflow-x: auto;
+
+      .audit-table {
+        width: 100%;
+        background: transparent;
+
+        th {
+          background: rgba($gold-accent, 0.1);
+          color: $gold-accent;
+          font-weight: 700;
+          font-size: 0.9rem;
+          text-transform: uppercase;
+          letter-spacing: 1px;
+          padding: 1rem;
+
+          :host-context(.light-theme) & {
+            background: rgba($light-accent, 0.1);
+            color: $light-accent;
+          }
+        }
+
+        td {
+          color: $text-primary;
+          padding: 1rem;
+          border-bottom: 1px solid $border-subtle;
+
+          :host-context(.light-theme) & {
+            color: $light-text-primary;
+            border-bottom: 1px solid $light-border;
+          }
+        }
+
+        .audit-row {
+          transition: background 0.2s ease;
+
+          &:hover {
+            background: rgba($gold-accent, 0.05);
+
+            :host-context(.light-theme) & {
+              background: rgba($light-accent, 0.05);
+            }
+          }
+        }
+
+        .timestamp-cell,
+        .resource-cell,
+        .user-cell {
+          display: flex;
+          align-items: center;
+          gap: 0.5rem;
+
+          mat-icon {
+            color: $text-muted;
+            font-size: 1.2rem;
+
+            :host-context(.light-theme) & {
+              color: $light-text-muted;
+            }
+          }
+        }
+
+        .details-cell {
+          display: flex;
+          flex-direction: column;
+          gap: 0.25rem;
+
+          .resource-id {
+            font-family: 'Courier New', monospace;
+            font-size: 0.85rem;
+            color: $text-muted;
+
+            :host-context(.light-theme) & {
+              color: $light-text-secondary;
+            }
+          }
+
+          .metadata {
+            font-size: 0.8rem;
+            color: $text-muted;
+            font-family: 'Courier New', monospace;
+            max-width: 300px;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+
+            :host-context(.light-theme) & {
+              color: $light-text-muted;
+            }
+          }
+        }
+
+        mat-chip {
+          font-weight: 600;
+
+          mat-icon {
+            font-size: 1rem;
+            width: 1rem;
+            height: 1rem;
+            margin-right: 0.25rem;
+          }
+        }
+      }
+
+      .log-count {
+        text-align: center;
+        padding: 1rem;
+        color: $text-muted;
+        font-size: 0.9rem;
+        border-top: 1px solid $border-subtle;
+        margin-top: 1rem;
+
+        :host-context(.light-theme) & {
+          color: $light-text-secondary;
+          border-top: 1px solid $light-border;
+        }
+      }
+    }
+  }
+}
+
+// Responsive design
+@media (max-width: 768px) {
+  .audit-container {
+    padding: 1rem;
+
+    .header-section {
+      h1 {
+        font-size: 1.5rem;
+      }
+    }
+
+    .audit-card {
+      .table-container {
+        .audit-table {
+          font-size: 0.85rem;
+
+          th, td {
+            padding: 0.75rem 0.5rem;
+          }
+        }
+      }
+    }
+  }
+
+  .toolbar {
+    .user-info {
+      display: none;
+    }
+
+    .toolbar-title {
+      .sub-title {
+        display: none;
+      }
+    }
+  }
+}
+

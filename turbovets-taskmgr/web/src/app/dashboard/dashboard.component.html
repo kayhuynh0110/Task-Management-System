@@ -1,0 +1,352 @@
+<mat-toolbar class="toolbar military-toolbar">
+  <span class="toolbar-brand">
+    <img src="assets/turbovets-logo.svg" alt="TurboVets" class="toolbar-logo">
+    <span class="toolbar-title">
+      <span class="main-title">TURBOVETS</span>
+      <span class="sub-title">Task Manager</span>
+    </span>
+  </span>
+  
+  <span class="spacer"></span>
+  
+  <span class="user-info">
+    <mat-icon>military_tech</mat-icon>
+    <span class="user-details">
+      <span class="user-name">{{ currentUser?.username }}</span>
+      <span class="user-role">{{ currentUser?.role }}</span>
+    </span>
+  </span>
+  
+  <button 
+    mat-icon-button 
+    (click)="toggleTheme()"
+    [matTooltip]="themeService.isDark() ? 'Switch to Light Mode' : 'Switch to Dark Mode'"
+    class="toolbar-action"
+  >
+    <mat-icon>{{ themeService.isDark() ? 'light_mode' : 'dark_mode' }}</mat-icon>
+  </button>
+
+  <button 
+    mat-icon-button 
+    (click)="refreshTasks()"
+    matTooltip="Refresh Tasks (Ctrl+R)"
+    class="toolbar-action"
+  >
+    <mat-icon>refresh</mat-icon>
+  </button>
+  
+  <button mat-icon-button [matMenuTriggerFor]="menu" class="toolbar-action">
+    <mat-icon>more_vert</mat-icon>
+  </button>
+  <mat-menu #menu="matMenu" class="military-menu">
+    <button mat-menu-item (click)="showKeyboardShortcuts = true">
+      <mat-icon>keyboard</mat-icon>
+      <span>Keyboard Shortcuts</span>
+    </button>
+    <button mat-menu-item routerLink="/audit-log" *ngIf="currentUser?.role === 'OWNER' || currentUser?.role === 'ADMIN'">
+      <mat-icon>history</mat-icon>
+      <span>Audit Log</span>
+    </button>
+    <button mat-menu-item (click)="logout()">
+      <mat-icon>logout</mat-icon>
+      <span>Logout</span>
+    </button>
+  </mat-menu>
+</mat-toolbar>
+
+<div class="dashboard-container">
+  <!-- Stats Section -->
+  <div class="stats-section" *ngIf="stats$ | async as stats">
+    <mat-card class="stat-card">
+      <mat-card-content>
+        <div class="stat-value">{{ stats.total }}</div>
+        <div class="stat-label">Total Tasks</div>
+      </mat-card-content>
+    </mat-card>
+    
+    <mat-card class="stat-card">
+      <mat-card-content>
+        <div class="stat-value">{{ stats.completed }}</div>
+        <div class="stat-label">Completed</div>
+      </mat-card-content>
+    </mat-card>
+    
+    <mat-card class="stat-card">
+      <mat-card-content>
+        <div class="stat-value">{{ stats.inProgress }}</div>
+        <div class="stat-label">In Progress</div>
+      </mat-card-content>
+    </mat-card>
+    
+    <mat-card class="stat-card">
+      <mat-card-content>
+        <div class="stat-value">{{ stats.completionRate | number: '1.0-0' }}%</div>
+        <div class="stat-label">Completion Rate</div>
+        <mat-progress-bar 
+          mode="determinate" 
+          [value]="stats.completionRate"
+          class="progress-bar"
+        ></mat-progress-bar>
+      </mat-card-content>
+    </mat-card>
+  </div>
+
+  <!-- Filter Section -->
+  <div class="filter-section">
+    <mat-form-field appearance="outline" class="search-field">
+      <mat-label>Search tasks</mat-label>
+      <input 
+        matInput 
+        [(ngModel)]="searchTerm" 
+        (ngModelChange)="onFilterChange()"
+        placeholder="Search by title or description"
+      >
+      <mat-icon matPrefix>search</mat-icon>
+    </mat-form-field>
+
+    <mat-form-field appearance="outline" class="category-filter">
+      <mat-label>Category</mat-label>
+      <mat-select [(ngModel)]="filterCategory" (ngModelChange)="onFilterChange()">
+        <mat-option value="ALL">All Categories</mat-option>
+        <mat-option [value]="TaskCategory.WORK">Work</mat-option>
+        <mat-option [value]="TaskCategory.PERSONAL">Personal</mat-option>
+        <mat-option [value]="TaskCategory.URGENT">Urgent</mat-option>
+        <mat-option [value]="TaskCategory.OTHER">Other</mat-option>
+      </mat-select>
+    </mat-form-field>
+
+    <button 
+      mat-raised-button 
+      color="primary" 
+      (click)="openTaskDialog()"
+      class="add-task-button"
+      matTooltip="Create New Task (Ctrl+Q)"
+    >
+      <mat-icon>add</mat-icon>
+      New Task
+    </button>
+  </div>
+
+  <!-- Loading Indicator -->
+  <mat-progress-bar 
+    *ngIf="loading$ | async" 
+    mode="indeterminate"
+    class="loading-bar"
+  ></mat-progress-bar>
+
+  <!-- Kanban Board -->
+  <div class="kanban-board">
+    <!-- TODO Column -->
+    <div class="kanban-column">
+      <div class="column-header todo-header">
+        <mat-icon>list</mat-icon>
+        <h2>To Do</h2>
+        <span class="task-count">{{ todoTasks.length }}</span>
+      </div>
+      <div 
+        cdkDropList
+        #todoList="cdkDropList"
+        [cdkDropListData]="todoTasks"
+        [cdkDropListConnectedTo]="[inProgressList, doneList]"
+        class="task-list"
+        (cdkDropListDropped)="drop($event, TaskStatus.TODO)"
+      >
+        <mat-card 
+          *ngFor="let task of todoTasks"
+          cdkDrag
+          class="task-card"
+        >
+          <mat-card-header>
+            <mat-card-title>{{ task.title }}</mat-card-title>
+            <button 
+              mat-icon-button 
+              [matMenuTriggerFor]="taskMenu"
+              class="task-menu-button"
+            >
+              <mat-icon>more_vert</mat-icon>
+            </button>
+            <mat-menu #taskMenu="matMenu">
+              <button mat-menu-item (click)="openTaskDialog(task)">
+                <mat-icon>edit</mat-icon>
+                <span>Edit</span>
+              </button>
+              <button mat-menu-item (click)="deleteTask(task)">
+                <mat-icon>delete</mat-icon>
+                <span>Delete</span>
+              </button>
+            </mat-menu>
+          </mat-card-header>
+          <mat-card-content>
+            <p class="task-description">{{ task.description }}</p>
+            <div class="task-meta">
+              <mat-chip [color]="getCategoryColor(task.category)" selected>
+                {{ task.category }}
+              </mat-chip>
+              <span 
+                class="priority-badge" 
+                [style.background-color]="getPriorityColor(task.priority)"
+              >
+                P{{ task.priority }}
+              </span>
+            </div>
+          </mat-card-content>
+        </mat-card>
+      </div>
+    </div>
+
+    <!-- IN PROGRESS Column -->
+    <div class="kanban-column">
+      <div class="column-header in-progress-header">
+        <mat-icon>schedule</mat-icon>
+        <h2>In Progress</h2>
+        <span class="task-count">{{ inProgressTasks.length }}</span>
+      </div>
+      <div 
+        cdkDropList
+        #inProgressList="cdkDropList"
+        [cdkDropListData]="inProgressTasks"
+        [cdkDropListConnectedTo]="[todoList, doneList]"
+        class="task-list"
+        (cdkDropListDropped)="drop($event, TaskStatus.IN_PROGRESS)"
+      >
+        <mat-card 
+          *ngFor="let task of inProgressTasks"
+          cdkDrag
+          class="task-card"
+        >
+          <mat-card-header>
+            <mat-card-title>{{ task.title }}</mat-card-title>
+            <button 
+              mat-icon-button 
+              [matMenuTriggerFor]="taskMenu"
+              class="task-menu-button"
+            >
+              <mat-icon>more_vert</mat-icon>
+            </button>
+            <mat-menu #taskMenu="matMenu">
+              <button mat-menu-item (click)="openTaskDialog(task)">
+                <mat-icon>edit</mat-icon>
+                <span>Edit</span>
+              </button>
+              <button mat-menu-item (click)="deleteTask(task)">
+                <mat-icon>delete</mat-icon>
+                <span>Delete</span>
+              </button>
+            </mat-menu>
+          </mat-card-header>
+          <mat-card-content>
+            <p class="task-description">{{ task.description }}</p>
+            <div class="task-meta">
+              <mat-chip [color]="getCategoryColor(task.category)" selected>
+                {{ task.category }}
+              </mat-chip>
+              <span 
+                class="priority-badge" 
+                [style.background-color]="getPriorityColor(task.priority)"
+              >
+                P{{ task.priority }}
+              </span>
+            </div>
+          </mat-card-content>
+        </mat-card>
+      </div>
+    </div>
+
+    <!-- DONE Column -->
+    <div class="kanban-column">
+      <div class="column-header done-header">
+        <mat-icon>check_circle</mat-icon>
+        <h2>Done</h2>
+        <span class="task-count">{{ doneTasks.length }}</span>
+      </div>
+      <div 
+        cdkDropList
+        #doneList="cdkDropList"
+        [cdkDropListData]="doneTasks"
+        [cdkDropListConnectedTo]="[todoList, inProgressList]"
+        class="task-list"
+        (cdkDropListDropped)="drop($event, TaskStatus.DONE)"
+      >
+        <mat-card 
+          *ngFor="let task of doneTasks"
+          cdkDrag
+          class="task-card done-task"
+        >
+          <mat-card-header>
+            <mat-card-title>{{ task.title }}</mat-card-title>
+            <button 
+              mat-icon-button 
+              [matMenuTriggerFor]="taskMenu"
+              class="task-menu-button"
+            >
+              <mat-icon>more_vert</mat-icon>
+            </button>
+            <mat-menu #taskMenu="matMenu">
+              <button mat-menu-item (click)="openTaskDialog(task)">
+                <mat-icon>edit</mat-icon>
+                <span>Edit</span>
+              </button>
+              <button mat-menu-item (click)="deleteTask(task)">
+                <mat-icon>delete</mat-icon>
+                <span>Delete</span>
+              </button>
+            </mat-menu>
+          </mat-card-header>
+          <mat-card-content>
+            <p class="task-description">{{ task.description }}</p>
+            <div class="task-meta">
+              <mat-chip [color]="getCategoryColor(task.category)" selected>
+                {{ task.category }}
+              </mat-chip>
+              <span 
+                class="priority-badge" 
+                [style.background-color]="getPriorityColor(task.priority)"
+              >
+                P{{ task.priority }}
+              </span>
+            </div>
+          </mat-card-content>
+        </mat-card>
+      </div>
+    </div>
+  </div>
+
+  <!-- Keyboard Shortcuts Overlay -->
+  <div class="keyboard-shortcuts-overlay" *ngIf="showKeyboardShortcuts" (click)="showKeyboardShortcuts = false">
+    <mat-card class="shortcuts-card" (click)="$event.stopPropagation()">
+      <mat-card-header>
+        <mat-card-title>
+          <mat-icon>keyboard</mat-icon>
+          Keyboard Shortcuts
+        </mat-card-title>
+        <button mat-icon-button (click)="showKeyboardShortcuts = false">
+          <mat-icon>close</mat-icon>
+        </button>
+      </mat-card-header>
+      <mat-card-content>
+        <div class="shortcut-list">
+          <div class="shortcut-item">
+            <kbd>Ctrl</kbd> + <kbd>Q</kbd>
+            <span>Create New Task</span>
+          </div>
+          <div class="shortcut-item">
+            <kbd>Ctrl</kbd> + <kbd>K</kbd>
+            <span>Focus Search</span>
+          </div>
+          <div class="shortcut-item">
+            <kbd>Ctrl</kbd> + <kbd>R</kbd>
+            <span>Refresh Tasks</span>
+          </div>
+          <div class="shortcut-item">
+            <kbd>Ctrl</kbd> + <kbd>/</kbd>
+            <span>Show Shortcuts Help</span>
+          </div>
+          <div class="shortcut-item">
+            <span class="drag-hint">💡 Tip: Drag tasks between columns to change their status</span>
+          </div>
+        </div>
+      </mat-card-content>
+    </mat-card>
+  </div>
+</div>
+
